@@ -168,6 +168,25 @@ const S1=()=>{
   in(e,prev){const c=!Deck.printing&&prev&&prev.id==='blandas'&&Deck.dir===1;e.querySelector('.s1-end').classList.toggle('r-wipe',!c);e.querySelector('.ins-bg').classList.toggle('r-wipe',!c)},
   leave(e){e.querySelector('.s1-end').classList.add('r-wipe');e.querySelector('.ins-bg').classList.add('r-wipe')}};
 
+
+ // ---- Propuesta única + reason why (Sere, 21/12): same quadrant as 'insight' (the taller panel stays); the 70/30 is a bar that ends with its numbers ----
+ const PUC='La yerba con poleo de\nNobleza Gaucha, para\nbajar un cambio sin\nperder el ritual del mate';
+ const RW='Porque es 70% yerba mate y 30% poleo.';
+ const pucFs=Math.min(88,fit(PUC,88,1040)),BW=1040,W70=Math.round(BW*.7),G=8;
+ const puc={id:'puc',t:'Propuesta única y reason why',html:wall('navy')+
+  `<div class="a r-wipe ins-bg" style="left:720px;top:0;width:1200px;height:1080px;background:${wbg('wall',720)};--d:.2s;--t:1s"></div>`+
+  p('Propuesta única a comunicar',IX,96,NAVY,'font-weight:700;letter-spacing:.01em;font-size:57px').s1rv('r-fade','--d:.5s;')+
+  frx(PUC+'<span style="color:#C8102E">.</span>',IX,192,pucFs,NAVY,'r-wipe','--d:.7s;--t:1.3s;')+
+  `<div class="a bar-x" style="left:${IX}px;top:586px;width:120px;height:10px;background:${RED};--d:2.2s"></div>`+
+  p('Reason why',IX,626,NAVY,'font-weight:700;letter-spacing:.01em;font-size:57px').s1rv('r-fade','--d:2.4s;')+
+  p(RW,IX,708,NAVY,'font-weight:600;font-size:44px;white-space:nowrap').s1rv('r-wipe','--d:2.6s;--t:1s;')+
+  cu('70%',IX,790,100,NAVY,3.2)+cu('30%',IX+W70+G,790,100,RED,3.2)+
+  bx(IX,910,W70,64,NAVY,3.2)+bx(IX+W70+G,910,BW-W70-G,64,RED,3.2)+
+  p('yerba mate',IX,990,NAVY,'font-size:32px').s1rv('r-rise','--d:4.4s;')+p('poleo',IX+W70+G,990,NAVY,'font-size:32px').s1rv('r-rise','--d:4.5s;')+SH+
+  panel('t_taller',0,0,720,3,'s1-end s1-endi',''),
+  in(e,prev){const c=!Deck.printing&&prev&&prev.id==='insight'&&Deck.dir===1;e.querySelector('.s1-end').classList.toggle('r-wipe',!c);e.querySelector('.ins-bg').classList.toggle('r-wipe',!c)},
+  leave(e){e.querySelector('.s1-end').classList.add('r-wipe');e.querySelector('.ins-bg').classList.add('r-wipe')}};
+
  // ---- Concepto ----
  const claim={id:'claim',t:'Elegí tus batallas',html:full('c_gate.jpg')+p('Concepto',0,150,CREAM,'width:1920px;text-align:center;font-weight:700;letter-spacing:.01em;font-size:46px;text-shadow:0 2px 14px rgba(8,20,45,.45)').s1rv('r-fade','--d:.2s;')+`<div class="paint fr r-wipe" style="--d:.35s;--t:1.3s;background-image:url(${A}c_gate_cream.jpg);font-size:350px;line-height:.95;letter-spacing:-.035em;text-align:center;padding-top:215px">Elegí tus\nbatallas<span style="background:#C8102E;-webkit-background-clip:text;background-clip:text;padding-right:.08em;margin-right:-.08em">.</span></div>`};
 
@@ -182,5 +201,5 @@ const S1=()=>{
    `<div class="a s1-ml r-rise" style="left:${x+44}px;top:400px;color:${ink};--d:${d+1.1}s">${l.map(t=>`<div>${t}</div>`).join('')}</div>`}).join('')+SH};
 
 
- return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,blandas,insight,claim,mapa];
+ return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,blandas,insight,puc,claim,mapa];
 };

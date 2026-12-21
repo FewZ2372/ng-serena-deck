@@ -109,8 +109,21 @@ const S3=()=>{
 
  // ---------- cierre: the cover again (no surnames); once it is in, the whole piece slides down and the concept appears on one line (CSS: === brand ===) ----------
 
+
+ // ---------- objetivo de medios (informe 4.1): the objective on top (same format as 'objetivos'), three plan results below, counting together ----------
+ const OBJ_MED='Alcanzar al 55% del público objetivo con una frecuencia efectiva de tres contactos durante el lanzamiento, en marzo de 2027, y sostener una cobertura mínima del 40%, con tres contactos mensuales, en abril y mayo.';
+ const mcu=(v,x,y,s,c)=>`<div class="a num cu r-rise" style="left:${x}px;top:${y}px;font-size:${s}px;color:${c};--sd:1.5s;--st:1.6s;--d:1.2s">${v}</div>`;
+ const MED=[[96,'3'+`<span style="font-size:.38em;letter-spacing:0"> millones</span>`,'personas en el público objetivo',NAVY],[716,'+55%','cobertura estimada todos los meses',NAVY],[1420,'23'+`<span style="font-size:.38em;letter-spacing:0"> M</span>`,'impresiones digitales','#C8102E']];
+ const objMedios={id:'objmedios',t:'Objetivo de medios',html:wall('wall')+SH+
+  ttl('Objetivos').s1rv('r-fade','--d:.1s;')+
+  `<div class="a fr r-rise" style="left:88px;top:200px;font-size:64px;color:${NAVY};--d:.3s">Objetivo de Medios</div>`+
+  p(OBJ_MED,96,310,NAVY,'width:1500px;font-size:46px;line-height:1.3').s1rv('r-rise','--d:.55s;')+
+  `<div class="a bar-x" style="left:96px;top:640px;width:120px;height:10px;background:#C8102E;--d:1s"></div>`+
+  MED.map(([x,v,t,c],i)=>mcu(v,x,700,220,c)+p(t,x+8,960,NAVY,'font-size:33px;width:600px;white-space:nowrap').s1rv('r-rise',`--d:${1.4+i*.1}s;`)).join('')};
+
  return [
   section('sec_medios','Estrategia de Medios'),
+  objMedios,
   {id:'timeline',t:'Línea de tiempo',html:timeline(),out:()=>450},
   mediosPie,
   {...mediosBands,out:()=>450},
