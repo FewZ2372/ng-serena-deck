@@ -30,7 +30,7 @@ const S1=()=>{
  const probHtml=first=>wall('night')+'<div class="spotl"></div>'+
   `<div class="a s1-all" style="left:0;top:0;width:1920px;height:1080px">`+
   `<div class="a s1-list" style="left:0;top:0;width:1920px;height:1080px"><div class="a s1-ttl s1-l" style="left:96px;top:84px;font-size:76px;font-weight:700;color:${CREAM};letter-spacing:.005em">${lt('Problemas que encontramos')}</div>`+PB.map((t,i)=>`<div class="s1-pl s1-l" style="left:96px;top:${PY(i)}px">${lt(t)}</div>`).join('')+`</div>`+
-  `<div class="a s1-five num cu"${first?'':' data-manual="1"'} style="left:806px;top:170px;font-size:560px;--sd:1.5s;--st:.9s">5</div>`+
+  `<div class="a s1-five num cu"${first?'':' data-manual="1"'} style="left:786px;top:170px;font-size:560px;--sd:1.5s;--st:.9s">5</div>`+
   `<div class="a" style="left:0;top:770px;width:1920px;text-align:center"><span class="s1-phr">menciones de consumidores con el nombre nuevo.</span></div>`+
   `<svg class="ln s1-rsv" viewBox="0 0 1920 1080"><circle class="s1-ring" cx="0" cy="0" r="0" fill="none" stroke="${CREAM}" stroke-width="3" opacity="0"/></svg></div>`;
  // list state of the two big pieces: the 5 and its phrase sit on the last line at 58 px
@@ -144,19 +144,22 @@ const S1=()=>{
   `<div class="a s1-z o-fade" style="left:0;top:0;width:1920px;height:260px;background:linear-gradient(rgba(6,14,30,.62),rgba(6,14,30,.34) 55%,rgba(6,14,30,0))">${ttl('Target',CREAM).replace('font-weight:700','font-weight:700;text-shadow:0 2px 16px rgba(0,0,0,.7)').s1rv('r-fade','--d:.1s;')}</div>`,
   out:()=>880};
 
- // ---- Insight del consumidor: the last character expands to the left, a new quadrant brings the phrase ----
+ // ==== TEXTS (one place). The board image (assets/board_campana.webp) repeats INS_TARGET and CONECTOR; label may become 'Punto de vista de marca' / 'Creencia de marca'. ====
+ const INS_TARGET='A esta altura\nde su vida, entienden\nque a veces no dar\nuna pelea es mejor\nque ganarla';   // slide 'insight' (Sere, 21/12): \n = line break, no final dot (the red dot is added)
+ const LABEL_POSTURA='Postura de marca';                                                                    // label above CONECTOR (slide 'insight' and notes)
+ const CONECTOR='Elegir no pelear también es tener carácter.';                                                  // brand-stance line under the insight
+ // ---- Insight: title / insight / brand stance. The target photo panel closes on the left, a new quadrant brings title, phrase and stance ----
+ const IX=816,insFs=Math.min(112,fit(INS_TARGET,112,1040));
  const insight={id:'insight',t:'Insight',html:wall('navy')+
   `<div class="a r-wipe" style="left:720px;top:0;width:1200px;height:1080px;background:${wbg('wall',720)};--d:.2s;--t:1s"></div>`+
-  frx('Toman mate\ntodo el día y\nquieren poder\nbajar un cambio\nsin dejarlo<span style="color:#C8102E">.</span>',936,238,116,NAVY,'r-wipe','--d:1.3s;--t:1.1s;')+SH+
+  p('Insight',IX,96,NAVY,'font-weight:700;letter-spacing:.01em;font-size:57px').s1rv('r-fade','--d:1.2s;')+
+  frx(INS_TARGET+'<span style="color:#C8102E">.</span>',IX,200,insFs,NAVY,'r-wipe','--d:1.3s;--t:1.3s;')+
+  `<div class="a bar-x" style="left:${IX}px;top:800px;width:120px;height:10px;background:${RED};--d:3s"></div>`+
+  p(LABEL_POSTURA,IX,836,'#6B7F9E','font-weight:600;letter-spacing:.06em;font-size:34px').s1rv('r-fade','--d:3.1s;')+
+  p(CONECTOR,IX,888,NAVY,'font-weight:600;font-size:48px;white-space:nowrap').s1rv('r-wipe','--d:3.2s;--t:1s;')+SH+
   panel('t_taller',0,0,720,3,'s1-end s1-endi',''),
   in(e,prev){const n=e.querySelector('.s1-end'),c=!Deck.printing&&prev&&prev.id==='target'&&Deck.dir===1;n.classList.toggle('r-wipe',!c)},
   leave(e){e.querySelector('.s1-end').classList.add('r-wipe')}};
-
- // ---- Insight de marca (two slides that read as one): title / insight / connector ----
- const ins=rv=>{const A1='A los veinte las peleabas todas.',B='Con los años aprendés\nque no siempre\nvale la pena.',fa=fit(A1,104,1740),fb=fit(B,196,1740),k=rv?'r-wipe':'';
-  return wall('wall')+ttl('Insight')+frx(A1,88,206,fa,'#6B7F9E',k,'--d:.3s;')+frx(B,88,350,fb,NAVY,k,'--d:1.1s;--t:1.2s;')+SH};
- const concepto={id:'concepto',t:'Insight',html:ins(1)};
- const conector={id:'conector',t:'Insight y conector',html:ins(0)+`<div class="a bar-x" style="left:96px;top:926px;width:120px;height:10px;background:${RED};--d:.2s"></div>`+p('Elegir no pelear también es tener carácter.',96,956,NAVY,'font-weight:600;font-size:56px').s1rv('r-wipe','--d:.35s;--t:1s;')};
 
  // ---- Concepto ----
  const claim={id:'claim',t:'Elegí tus batallas',html:full('c_gate.jpg')+ttl('Concepto',CREAM).s1rv('r-fade','--d:.2s;')+`<div class="paint fr r-wipe" style="--d:.35s;--t:1.3s;background-image:url(${A}c_gate_cream.jpg);font-size:350px;line-height:.95;letter-spacing:-.035em;text-align:center;padding-top:215px">Elegí tus\nbatallas<span style="background:#C8102E;-webkit-background-clip:text;background-clip:text;padding-right:.08em;margin-right:-.08em">.</span></div>`};
@@ -171,8 +174,8 @@ const S1=()=>{
    frx(n,x+40,176,STFS,ink,'r-rise',`--d:${d+.95}s;`)+
    `<div class="a s1-ml r-rise" style="left:${x+44}px;top:400px;color:${ink};--d:${d+1.1}s">${l.map(t=>`<div>${t}</div>`).join('')}</div>`}).join('')+SH};
 
- // ---- Campaign board (journey board): opens the creative part, after insight / conector / claim. To update it (e.g. new insight text) replace assets/board_campana.webp (16:9, 3840 px). ----
+ // ---- Campaign board (journey board): opens the creative part, after insight / claim. To update it (e.g. new insight text) replace assets/board_campana.webp (16:9, 3840 px). ----
  const tablero={id:'tablero',t:'La campaña en un tablero',html:`<div class="f" style="background:#F3EEE4"></div><div class="a r-wipe" style="left:0;top:0;width:1920px;height:1080px;background:url(${A}board_campana.webp) center/100% 100%;--d:.1s;--t:1.3s"></div>`};
 
- return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,insight,concepto,conector,claim,tablero,mapa];
+ return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,insight,claim,tablero,mapa];
 };
