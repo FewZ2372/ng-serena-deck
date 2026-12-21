@@ -265,10 +265,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 @keyframes bpTab{0%{transform:translate3d(0,calc(var(--s)*-600px),0)}100%{transform:none}}
 @keyframes bpUp{0%{transform:translate3d(0,90px,0)}100%{transform:none}}
 /* cierre: the cover again, then the whole piece slides down and the concept appears on one line above it */
-.bp-end .brand{transform:translate3d(0,182px,0)}
-.slide.bp-end.play .brand{animation:bpDown 1.1s cubic-bezier(.65,0,.2,1) 2.75s both}
-@keyframes bpDown{0%{transform:none}100%{transform:translate3d(0,182px,0)}}
-.bp-claim{left:0;top:38px;width:1920px;text-align:center;font-size:150px;color:#143059}
+.bp-end .brand{transform:translate3d(0,var(--ty),0);--ty:296px;--k:.8}
+.bp-end .br-band{scale:1 var(--k);transform-origin:0 11.4px}
+.bp-end .br-badge{scale:var(--k);transform-origin:960px 0}
+.slide.bp-end.play .brand{animation:bpDown 1.2s cubic-bezier(.65,0,.2,1) 2.75s both}
+.slide.bp-end.play .br-band{animation:bpBand 1.15s cubic-bezier(.2,.78,.2,1) .1s both,bpShrY 1.2s cubic-bezier(.65,0,.2,1) 2.75s both}
+.slide.bp-end.play .br-badge{animation:bpBadge 1.35s cubic-bezier(.2,.78,.2,1) .22s both,bpShr 1.2s cubic-bezier(.65,0,.2,1) 2.75s both}
+@keyframes bpDown{0%{transform:none}100%{transform:translate3d(0,var(--ty),0)}}
+@keyframes bpShr{0%{scale:1}100%{scale:var(--k)}}
+@keyframes bpShrY{0%{scale:1 1}100%{scale:1 var(--k)}}
+.bp-claim{left:0;top:42px;width:1920px;height:260px;line-height:260px;text-align:center;white-space:nowrap;font-size:210px;color:#143059}
 .bp-claim span{display:inline-block}
 /* source labels come in after the content they source, never before it */
 .slide:not(.play) .s1-src,.slide:not(.play) .s3-src{opacity:0}
