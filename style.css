@@ -274,7 +274,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 @keyframes bpDown{0%{transform:none}100%{transform:translate3d(0,var(--ty),0)}}
 @keyframes bpShr{0%{scale:1}100%{scale:var(--k)}}
 @keyframes bpShrY{0%{scale:1 1}100%{scale:1 var(--k)}}
-.bp-claim{left:0;top:100px;width:1920px;height:300px;line-height:300px;text-align:center;white-space:nowrap;font-size:235px;color:#143059}
+.bp-claim{left:0;top:160px;width:1920px;height:300px;line-height:300px;text-align:center;white-space:nowrap;font-size:235px;color:#143059}
 .bp-claim span{display:inline-block}
 /* source labels come in after the content they source, never before it */
 .slide:not(.play) .s1-src,.slide:not(.play) .s3-src{opacity:0}
