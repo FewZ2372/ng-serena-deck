@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Nobleza Gaucha Serena</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="intro.css"></head>
+<body>
+<div id="stage"><div id="strip"></div><div id="grid" data-ui></div><div id="black"></div></div>
+<script src="env.js"></script><script src="config.js"></script><script src="vendor/three.min.js"></script><script src="intro.js"></script><script src="shade-data.js"></script><script src="shade.js"></script><script src="engine.js"></script><script src="anim.js"></script><script src="brand.js"></script><script src="slides.js"></script><script src="s1-estrategia.js"></script><script src="s2-campana.js"></script><script src="s3-cierre.js"></script>
+<script>
+if(Deck.printing)document.body.classList.add('print');
+Promise.all([document.fonts.load('300px Fr'),document.fonts.load('600 30px IT')]).then(()=>{Deck.init(buildSlides());document.body.dataset.ready=1});
+</script>
+</body></html>

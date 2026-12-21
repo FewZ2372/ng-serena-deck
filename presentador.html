@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Presentador</title><style>
+@font-face{font-family:IT;src:url(fonts/InterTight.ttf);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{height:100vh;background:#0d1d3c;color:#F3EEE4;font-family:IT;padding:24px;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr auto;gap:20px}
+header{grid-column:1/3;display:flex;align-items:baseline;gap:32px;font-size:26px}header b{font-size:56px;font-variant-numeric:tabular-nums}#n{font-size:34px;line-height:1.3;overflow:auto}#t{font-size:22px;opacity:.75;margin-bottom:12px}figure img{width:100%;display:block;margin-bottom:8px}figcaption{font-size:20px;margin-bottom:18px}
+footer{grid-column:1/3;display:flex;gap:12px;align-items:center;font-size:19px}button{font:600 21px IT;padding:13px 22px;border:0;border-radius:8px;background:#F3EEE4;color:#143059;cursor:pointer}button:focus-visible{outline:4px solid #AE8D59}.late{color:#ff8a80}
+</style><header><b id="clock">0:00</b><span>previsto <span id="plan">0:00</span></span><span id="pos"></span></header>
+<main><div id="t"></div><div id="n"></div></main><aside><figure><img id="cur" alt=""><figcaption>Ahora</figcaption><img id="nxt" alt="" style="width:66%"><figcaption id="nt"></figcaption></figure></aside>
+<footer><button onclick="cmd('prev')">Anterior</button><button onclick="cmd('next')">Siguiente</button><button onclick="t0=0;acc=0;tick()">Reiniciar reloj</button><span>El reloj arranca al pasar la primera slide.</span></footer>
+<script src="notes.js"></script><script>
+const $=s=>document.getElementById(s),f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let t0=0,plan=0;
+const cmd=c=>opener&&opener.postMessage({ng:'cmd',f:c},'*');
+addEventListener('message',e=>{const d=e.data||{};if(d.ng!=='state')return;const s=d.list[d.i],x=NOTES[s.id]||{},nx=d.list[d.i+1];if(d.i===1&&!t0)t0=Date.now();
+ if(!s.extra)plan=d.list.slice(0,d.i+1).reduce((a,l)=>a+((NOTES[l.id]||{}).s||0),0);
+ $('t').textContent=s.t;$('n').textContent=x.n||'';$('pos').textContent=s.extra?'Extra':`${d.i+1} de ${d.total}`;$('plan').textContent=f(plan);$('cur').src=`thumbs/${s.id}.jpg`;
+ const ok=nx&&!nx.extra&&!s.extra;$('nxt').style.visibility=ok?'':'hidden';if(ok)$('nxt').src=`thumbs/${nx.id}.jpg`;$('nt').textContent=ok?'Sigue: '+nx.t:''});
+const tick=()=>{const s=t0?(Date.now()-t0)/1000:0;$('clock').textContent=f(s);$('clock').className=s>plan+30?'late':''};setInterval(tick,500);
+addEventListener('keydown',e=>{const c={ArrowRight:'next',PageDown:'next',' ':'next',ArrowDown:'next',ArrowLeft:'prev',PageUp:'prev',ArrowUp:'prev'}[e.key];if(c){e.preventDefault();cmd(c)}});
+opener&&opener.postMessage({ng:'hi'},'*');
+</script></html>

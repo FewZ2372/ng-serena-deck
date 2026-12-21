@@ -1,0 +1,275 @@
+@font-face{font-family:Fr;src:url(fonts/Fraunces900.ttf)}
+@font-face{font-family:IT;src:url(fonts/InterTight.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;font-family:IT;background:#000;cursor:none}
+#strip{position:absolute;left:0;top:0;height:1080px;will-change:transform}
+.slide{position:absolute;top:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;contain:strict}
+.slide.near{visibility:visible}
+.a,.f,.slide p,.lab,.ln,.shade,.spotl,.paint,.over,.pack{position:absolute}
+.f{inset:0;width:100%;height:100%;background-size:cover;object-fit:cover}
+.fr{font-family:Fr;word-spacing:.12em;letter-spacing:-.025em;line-height:.95;white-space:pre}
+.slide p{font-size:44px;line-height:1.18;font-weight:500;white-space:pre-line}
+.lab{font-size:30px;font-weight:600;line-height:1;white-space:nowrap}
+.ln{left:0;top:0;width:1920px;height:1080px}
+.paint{inset:0;background-size:1920px 1080px;-webkit-background-clip:text;background-clip:text;color:transparent}
+.over{inset:0;transition:opacity .9s}.over.off{opacity:0}
+/* tree shadow: ONE fixed overlay for the whole deck (shade.js, WebGL). The per-slide .shade divs are only markers: "this slide wants the shadow". */
+.shade{display:none}
+.shade-in{position:absolute;left:-96px;top:-54px;width:2112px;height:1188px;pointer-events:none;opacity:0;transition:opacity .7s ease;mix-blend-mode:multiply}
+#shade{position:absolute;left:-96px;top:-54px;width:2112px;height:1188px;pointer-events:none;opacity:0;transition:opacity .7s ease;z-index:5;mix-blend-mode:multiply}
+/* wall shared by two slides during a pan: a fixed layer under the strip, the slides' own walls are hidden meanwhile */
+#wallfx{position:absolute;left:0;top:0;width:1920px;height:1080px;background-size:cover;visibility:hidden}
+#strip.fixwall .f[data-wall]{visibility:hidden}
+.spotl{inset:0;background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(88,134,190,.62) 0,rgba(52,90,146,.3) 45%,rgba(6,12,26,.62) 100%)}
+/* the line is drawn from the full stop */
+.draw{stroke-dasharray:1;stroke-dashoffset:1}.play .draw{transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1) 1.55s;stroke-dashoffset:0}
+.pack{left:1276px;top:96px;width:528px;height:auto;filter:drop-shadow(18px 22px 22px rgba(15,25,50,.42))}
+.dev{filter:drop-shadow(14px 18px 22px rgba(10,18,38,.42))}
+.grain{position:absolute;left:2.7%;top:1.6%;width:94.6%;height:96.8%;border-radius:7% / 3.2%;background:url(assets/grain.png);opacity:.5}
+.clip{overflow:hidden}
+.pull{border-radius:0 26px 26px 0;overflow:hidden;box-shadow:8px 16px 34px rgba(12,20,44,.42);transform:translate3d(calc(-1*var(--w)),0,0)}
+.play .pull{transition:transform 1.1s cubic-bezier(.3,.05,.1,1) .15s;transform:none}.play .pull.late{transition-delay:.75s}
+.q{left:96px;background:#F3EEE4;color:#143059;font-size:52px;font-weight:700;letter-spacing:-.01em;padding:10px 26px 14px;border-bottom:6px solid #C8102E;white-space:nowrap}
+/* laptop: 1640x926 at .8 */
+.lap{left:276px;width:1440px;transform:scale(.95);transform-origin:0 0;filter:drop-shadow(16px 20px 24px rgba(15,25,50,.36))}
+.lid{width:1440px;height:892px;background:linear-gradient(#2a2c30,#16171a);border-radius:34px 34px 10px 10px;padding:26px 30px 30px;box-shadow:inset 0 0 0 2px #3b3e44}
+.cam{position:absolute;left:716px;top:10px;width:8px;height:8px;border-radius:50%;background:#0b0c0e;box-shadow:0 0 0 2px #2f3237}
+.scr{position:relative;width:1380px;height:836px;background:#fff;overflow:hidden;border-radius:4px}
+.base{width:1640px;height:34px;margin-left:-100px;background:linear-gradient(#d9dce1,#b9bdc4 55%,#8e939b);border-radius:4px 4px 26px 26px}
+.paper{width:1725px;height:1045px;background:#fff;transform:scale(.8);transform-origin:0 0;color:#16181c}
+.paper .bar{height:46px;background:#eceff2;display:flex;align-items:center;padding:0 18px;gap:8px}.bar b{width:12px;height:12px;border-radius:9px;background:#c5cbd2}.bar span{margin-left:30px;background:#fff;border-radius:20px;height:30px;width:620px}
+.pg{zoom:.9;padding:14px 50px;font-family:Georgia,serif}.pg h1{font-size:50px;letter-spacing:-1px;text-align:center;line-height:1.2}
+.pg nav{font:15px Segoe UI;color:#444;border:1px solid #ddd;border-width:1px 0;padding:8px;text-align:center;margin:8px 0 18px}.pg nav s{display:inline-block;width:40px}
+.pg .lb{display:block;width:970px;height:250px;margin:0 auto 22px}.pg .cols{display:grid;grid-template-columns:1fr 300px;gap:44px}.pg aside video{display:block;width:300px;height:600px}
+.pg h2{font-size:42px;line-height:1.1;margin-bottom:16px}.pg h3{font-size:23px;line-height:1.15;margin-bottom:10px}.t i{display:block;height:9px;background:#e6e8ea;margin-bottom:10px;border-radius:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:22px}.ph{height:190px;background:linear-gradient(160deg,#cfd8df,#9fb4a4);margin-bottom:12px}.ph.b{background:linear-gradient(160deg,#d8d2c8,#a9a39b)}
+.yt{position:absolute;left:0;top:0;width:1760px;height:1066px;background:#fff;transform:scale(.784);transform-origin:0 0}
+.yt header{height:72px;display:flex;align-items:center;gap:8px;padding:0 40px}.yt header b{font:700 25px Segoe UI;letter-spacing:-1px}.yt .se{margin:auto;width:620px;height:42px;border:1px solid #ddd;border-radius:30px}
+.yt .pl{position:absolute;left:60px;top:84px;width:1180px;height:664px;border-radius:14px;overflow:hidden}.yt .pl video{width:1180px;height:664px;display:block}
+.yt .ti{position:absolute;left:60px;top:772px;width:760px;height:26px;border-radius:6px;background:#e4e6e8}.yt .mt{position:absolute;left:60px;top:822px;display:flex;gap:16px;align-items:center}.mt u{width:54px;height:54px;border-radius:50%;background:#d7dade}.mt i{width:220px;height:18px;border-radius:5px;background:#e9ebed}
+.yt .list{position:absolute;left:1266px;top:84px;width:455px}.v{display:flex;gap:14px;margin-bottom:16px}.th{width:215px;height:121px;border-radius:10px}.c0{background:linear-gradient(150deg,#b8c9d6,#7f9bb0)}.c1{background:linear-gradient(150deg,#d9cbb7,#b09a7c)}.c2{background:linear-gradient(150deg,#b7cdbb,#7da184)}.c3{background:linear-gradient(150deg,#d6c1bd,#ad8880)}.c4{background:linear-gradient(150deg,#c7c3d6,#8f89ad)}.c5{background:linear-gradient(150deg,#c9d4c4,#91a58a)}.l{flex:1;padding-top:8px}.l i{display:block;height:15px;background:#e4e6e8;border-radius:4px;margin-bottom:12px}.l i.s{width:60%;height:11px}
+.st-phone{width:504px;height:877px;background:#0a0b0e;border-radius:54px;padding:12px;box-shadow:inset 0 0 0 2px #2b2e36;filter:drop-shadow(14px 18px 22px rgba(15,25,50,.42))}
+.st-phone video{width:480px;height:853px;border-radius:43px;object-fit:cover;display:block;background:#143059}
+/* small text stays readable over the tree shadow */
+.slide>p,.slide>.lab{z-index:2}.fly{z-index:3}
+.tvset{width:1588px;height:905px;padding:14px;background:#0a0b0e;border-radius:22px;box-shadow:inset 0 0 0 2px #2b2e36,0 0 90px rgba(120,160,210,.25)}.tvset img{display:block;width:1560px;height:877px;border-radius:10px}
+.yt .cm{position:absolute;left:60px;top:910px;width:1180px}.cm div{display:flex;gap:16px;margin-bottom:24px}.cm u{width:44px;height:44px;border-radius:50%;background:#e1e4e7}.cm span{flex:1;padding-top:6px}.cm i{display:block;height:13px;width:70%;border-radius:4px;background:#e9ebed;margin-bottom:10px}.cm i.s{width:42%}
+/* contest phones */
+.row5{left:96px;right:96px;top:226px;display:flex;justify-content:space-between;align-items:flex-start}
+.row5 .w{position:relative;filter:drop-shadow(12px 16px 18px rgba(15,25,50,.36))}.row5 .w:nth-child(1),.row5 .w:nth-child(5){margin-top:156px}.row5 .w:nth-child(2),.row5 .w:nth-child(4){margin-top:44px}
+.phn,.sc{position:absolute;left:0;top:0;transform-origin:0 0;background:#0a0b0e;border-radius:60px;padding:12px;box-shadow:inset 0 0 0 2px #2b2e36}.sc{border-radius:36px;padding:8px}
+.phn .in,.sc .in{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden}.sc .in{border-radius:29px}
+.hs,.mn,.cp{position:absolute;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.28)}.hs{background:#C8102E;color:#fff;border-radius:999px;padding:10px 22px;white-space:nowrap}.mn{background:#fff;color:#143059;border-radius:999px;padding:10px 22px;white-space:nowrap}.cp{background:#fff;color:#143059;border-radius:14px;padding:12px 14px;line-height:1.14;text-align:center}
+/* the medal hangs from the top edge and settles */
+.medal{left:1290px;top:-70px;width:570px;transform-origin:50% 0;transform:rotate(0)}.medal img{width:100%;display:block;filter:drop-shadow(20px 22px 20px rgba(15,25,50,.45))}
+.play .medal{animation:swing 4.6s ease-in-out 1 both}
+@keyframes swing{0%{transform:rotate(11deg)}16%{transform:rotate(-8deg)}32%{transform:rotate(5.6deg)}48%{transform:rotate(-3.6deg)}64%{transform:rotate(2.1deg)}80%{transform:rotate(-.9deg)}100%{transform:rotate(0)}}
+/* recap: the last piece shrinks into its place */
+.th-r{border:0;background-size:cover;cursor:pointer;box-shadow:6px 9px 16px rgba(10,16,34,.36)}
+.fly{left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}.fly img{width:100%;height:100%;display:block}
+.play .fly{transition:transform 1.25s cubic-bezier(.62,0,.12,1) .25s;transform:translate3d(var(--x),var(--y),0) scale(var(--s))}
+/* timeline: the piled rows open up */
+.trow{transform:translateY(var(--dy))}.play .trow{transition:transform 1.2s cubic-bezier(.6,0,.12,1) .2s;transform:none}
+.tl-name{font-family:IT;font-size:38px;background:none;border:0;cursor:pointer;opacity:0}.play .tl-name{transition:opacity .35s 1.15s;opacity:1}
+.num{font-family:IT;font-weight:750;letter-spacing:-.045em;word-spacing:.1em;line-height:1;white-space:nowrap}
+#grid{position:absolute;inset:0;background:#0d1d3c;overflow:auto;padding:56px 64px;display:none;z-index:20;cursor:default}#grid.on{display:block}
+#grid h2{font:900 44px Fr;color:#F3EEE4;margin:44px 0 22px}.gr{display:grid;grid-template-columns:repeat(8,1fr);gap:20px 18px}
+#grid button{background:none;border:0;color:#F3EEE4;font:500 19px/1.2 IT;text-align:left;cursor:pointer}#grid img{width:100%;aspect-ratio:16/9;display:block;background:#143059;margin-bottom:8px}#grid .cur img,#grid button:focus-visible img{outline:5px solid #EDB058}
+#black{position:absolute;inset:0;background:#000;display:none;z-index:30}#black.on{display:block}
+/* ?print: final state of every slide, nothing moves */
+.print *,.print *::before,.print *::after{transition:none!important;animation:none!important}.print .fly{display:none}
+
+/* ---- animation API (see ANIM.md). Everything fires when the engine adds .play to the slide; ?print shows the final state. ---- */
+:root{--ease-sync:cubic-bezier(.33,1,.68,1);--ease-in:cubic-bezier(.16,1,.3,1)}
+/* count-up numbers: the span is exactly as wide as the final number (anim.js), nothing around it moves, no hop */
+.cu-i{display:inline-block;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+/* reveals: default = visible; hidden until .play. --d = delay, --t = duration. All of them MOVE or mask; nothing grows from 0 */
+.r-wipe,.r-rise,.r-fade,.r-scale,.r-slide,.r-drop,.r-in,.r-stretch,.bar-x,.bar-y{--d:0s}
+.r-wipe{--t:.9s;clip-path:inset(-60px)}.play .r-wipe{transition:clip-path var(--t) cubic-bezier(.65,0,.2,1) var(--d)}
+.slide:not(.play) .r-wipe{clip-path:inset(-60px 100% -60px -60px)}
+.r-rise{--t:.8s}.play .r-rise{transition:transform var(--t) var(--ease-in) var(--d),opacity calc(var(--t)*.7) ease-out var(--d)}
+.slide:not(.play) .r-rise{transform:translate3d(0,56px,0);opacity:0}
+.r-slide{--t:.8s}.play .r-slide{transition:transform var(--t) var(--ease-in) var(--d),opacity calc(var(--t)*.6) ease-out var(--d)}
+.slide:not(.play) .r-slide{transform:translate3d(-90px,0,0);opacity:0}
+.r-fade{--t:.8s}.play .r-fade{transition:opacity var(--t) ease-out var(--d)}
+.slide:not(.play) .r-fade{opacity:0}
+/* from outside the frame: r-in = from the left edge, no fade (a bar, a belt, a panel) */
+.r-in,.r-stretch{--t:1s}.play .r-in,.play .r-stretch{transition:transform var(--t) var(--ease-in) var(--d)}
+.slide:not(.play) .r-in,.slide:not(.play) .r-stretch{transform:translate3d(-1920px,0,0)}
+/* r-drop: comes down from above and settles (full stops). r-scale = old name, now a short rise with a small overshoot (never a grow from 0) */
+.r-drop{--t:.7s}.play .r-drop{transition:transform var(--t) cubic-bezier(.2,1.25,.4,1) var(--d),opacity calc(var(--t)*.4) ease-out var(--d)}
+.slide:not(.play) .r-drop{transform:translate3d(0,-120px,0);opacity:0}
+.r-scale{--t:.7s}.play .r-scale{transition:transform var(--t) cubic-bezier(.2,1.25,.4,1) var(--d),opacity calc(var(--t)*.5) ease-out var(--d)}
+.slide:not(.play) .r-scale{transform:translate3d(0,64px,0);opacity:0}
+/* bars: revealed from the left (bar-x) or from the bottom (bar-y) by a clip, so rounded ends are never squashed.
+   Same timing as their number: put --sd / --st (delay / duration) on the bar AND on the number (or on a parent that holds both).
+   They share --ease-sync with Anim.ease, so they land on the same frame. */
+.bar-x,.bar-y{--t:1.2s}
+.bar-x{clip-path:inset(0)}.bar-y{clip-path:inset(0)}
+.play .bar-x,.play .bar-y{transition:clip-path var(--st,var(--t)) var(--ease-sync) var(--sd,var(--d))}
+.slide:not(.play) .bar-x{clip-path:inset(0 100% 0 0)}
+.slide:not(.play) .bar-y{clip-path:inset(100% 0 0 0)}
+/* exits: the engine adds .leaving to the slide when out() runs. --od = delay. Things leave by MOVING out of the frame (then the slide is cut away). */
+.o-wipe,.o-fade,.o-rise,.o-scale,.o-slide,.o-down{--od:0s;--ot:.5s}
+.o-wipe{clip-path:inset(-60px)}
+.leaving .o-wipe{clip-path:inset(-60px -60px -60px 100%);transition:clip-path var(--ot) cubic-bezier(.65,0,.3,1) var(--od)}
+.leaving .o-fade{opacity:0;transition:opacity var(--ot) ease-in var(--od)}
+.leaving .o-rise{transform:translate3d(0,-1200px,0);transition:transform var(--ot) cubic-bezier(.6,0,.9,.5) var(--od)}
+.leaving .o-slide{transform:translate3d(-1920px,0,0);transition:transform var(--ot) cubic-bezier(.6,0,.9,.5) var(--od)}
+.leaving .o-down,.leaving .o-scale{transform:translate3d(0,1200px,0);transition:transform var(--ot) cubic-bezier(.6,0,.9,.5) var(--od)}
+/* section divider: rule under the title */
+.sec-rule{background:#143059;border-radius:7px}
+
+/* === s1 === */
+.s1-z{z-index:2}
+.s1-src{right:96px;top:986px;font-size:25.5px;text-align:right}
+/* yerba -> estudio: the slide drifts left, the mate photo leaves faster (it moves out, never shrinks) and the next slide's navy wall slides in from the right */
+.s1-yg{left:0;top:0;width:1920px;height:1080px}
+.s1-mate{overflow:hidden}.s1-mate>div{position:absolute;left:0;top:0;width:800px;height:100%}
+.s1-sheet{z-index:4;left:0;top:0;width:1920px;height:1080px;background:url(assets/w_navy.jpg) 0 0/1920px 1080px;transform:translate3d(1920px,0,0);visibility:hidden;pointer-events:none}
+.s1-sheet::before{content:"";position:absolute;left:-120px;top:0;width:120px;height:100%;background:linear-gradient(90deg,rgba(20,48,89,0),rgba(20,48,89,.32))}
+.leaving .s1-yg{transform:translate3d(-520px,0,0);transition:transform .85s cubic-bezier(.65,0,.3,1)}
+.leaving .s1-mate{transform:translate3d(-900px,0,0);transition:transform .85s cubic-bezier(.65,0,.3,1)}
+.leaving .s1-sheet{visibility:visible;transform:none;transition:transform .85s cubic-bezier(.65,0,.3,1)}
+/* mapa: stage lists */
+.s1-ml div{font-size:54px;font-weight:600;line-height:1.14;white-space:pre;margin-bottom:26px}
+.s1-mapa{background:url(assets/w_wall.jpg) 0 0/1920px 1080px}
+/* portada */
+.s1-bw{left:480px;top:50px;width:960px;height:612px;filter:drop-shadow(12px 16px 18px rgba(15,25,50,.34))}
+.s1-bw>img{position:absolute;left:0;top:0;width:960px;height:612px;display:block}
+.s1-tc{position:absolute;left:130px;top:520px;width:700px;height:360px;overflow:hidden}
+.s1-tab{position:absolute;left:100px;top:0;width:500px;height:300px;transform-origin:50% 0}
+.s1-tab svg{position:absolute;left:0;top:0}
+.s1-tab b{position:absolute;left:0;width:100%;text-align:center;color:#EEF4F9;font-weight:600;line-height:1}
+.s1-nm{position:absolute;top:956px;width:480px;text-align:center;font:600 42px/1 IT;letter-spacing:.16em;text-transform:uppercase;color:#143059}
+.s1-hold .s1-bw,.s1-hold .s1-nm{visibility:hidden}
+.slide.s1-pt.play:not(.s1-hold) .s1-bw{animation:s1band 1.2s cubic-bezier(.2,.75,.25,1) .15s both;transform-origin:100% 50%}
+.slide.s1-pt.play:not(.s1-hold) .s1-tab{animation:s1tab 1.4s ease-out 1.45s both}
+.slide.s1-pt.play:not(.s1-hold) .s1-nm{animation:s1nm .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes s1band{0%{transform:translate3d(-1250px,0,0) scaleX(2.5)}60%{transform:translate3d(26px,0,0) scaleX(.94)}80%{transform:translate3d(-7px,0,0) scaleX(1.03)}100%{transform:none}}
+@keyframes s1tab{0%{transform:translateY(-340px)}50%{transform:translateY(10px) rotate(2.4deg)}66%{transform:translateY(-4px) rotate(-1.8deg)}80%{transform:rotate(.9deg)}92%{transform:rotate(-.3deg)}100%{transform:none}}
+@keyframes s1nm{0%{opacity:0;transform:translate3d(-70px,0,0)}100%{opacity:1;transform:none}}
+/* problemas */
+.s1-pl{position:absolute;font:500 58px/1 IT;color:#F3EEE4;white-space:pre}
+.s1-c{display:inline-block;white-space:pre}
+.s1-list{visibility:hidden}
+.s1-all{z-index:2}.s1-rsv{pointer-events:none}
+.s1-five{font-weight:750;line-height:1;color:#E3182D;transform-origin:0 0}
+.s1-phr{display:inline-block;font:500 72px/1 IT;color:#F3EEE4;white-space:nowrap;transform-origin:0 0}
+/* target / insight */
+.s1-pn{left:0;top:0;height:1080px;overflow:hidden}.s1-pi{position:absolute}
+.s1-last{left:1440px;width:480px}.s1-last .s1-pi{left:-170px}
+.s1-end{left:0;width:720px}.s1-end .s1-pi{left:0}
+.s1-dk{left:0;right:0;bottom:0;height:520px;background:linear-gradient(0deg,rgba(7,14,28,.88) 0,rgba(7,14,28,.7) 45%,rgba(7,14,28,0) 100%)}
+.s1-cap{position:absolute;left:36px;bottom:60px;color:#F3EEE4;font:500 36px/1.2 IT;white-space:pre;z-index:2}
+.leaving .s1-last{left:0;width:720px;transition:left .85s cubic-bezier(.6,0,.2,1),width .85s cubic-bezier(.6,0,.2,1)}
+.leaving .s1-last .s1-pi{left:0;transition:left .85s cubic-bezier(.6,0,.2,1)}
+.leaving .s1-last .s1-dk,.leaving .s1-last .s1-cap{opacity:0;transition:opacity .4s}
+
+/* === s2 === */
+.s2-ob,.s2-g{z-index:1}
+/* things that rise out of the line (clipped at the line by their wrapper) */
+.slide:not(.play) .s2-up{transform:translate3d(0,102%,0)}
+.play .s2-up{transition:transform 1.1s cubic-bezier(.2,.85,.2,1) var(--d,0s)}
+.s2-bd{overflow:hidden}
+.s2-bm{transform:scaleX(-1);filter:blur(26px) brightness(.82)}
+.s2-bi{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%)}
+/* instagram carousel: slides 2 and 3 are pulled from behind the first */
+.s2-t,.s2-t0{border-radius:16px;object-fit:cover;box-shadow:8px 14px 30px rgba(12,20,44,.4)}
+.slide:not(.play) .s2-t{transform:translate3d(var(--bx),0,0);opacity:0}
+.play .s2-t{transition:transform 1s cubic-bezier(.3,.05,.1,1) var(--d),opacity .01s var(--d)}
+/* refugio cards */
+.s2-card{overflow:hidden;border-radius:4px;box-shadow:8px 16px 34px rgba(12,20,44,.42);transform:translate3d(calc(-1*var(--w)),0,0)}
+.s2-card img{display:block}
+.play .s2-card{transition:transform 1.1s cubic-bezier(.3,.05,.1,1) var(--d);transform:none}
+/* slow push-in on a photo */
+.s2-kb{transform-origin:60% 50%}.play .s2-kb{animation:s2kb 9s cubic-bezier(.2,.6,.3,1) both}
+@keyframes s2kb{0%{transform:scale(1.07)}100%{transform:scale(1)}}
+/* ruta: lamps are lit from the first frame (static) */
+.s2-lt{left:0;top:0;mix-blend-mode:screen;pointer-events:none}
+/* banners + youtube: the browser */
+.s2-br{position:absolute;inset:0;background:#fff;overflow:hidden}
+.s2-tabs{position:absolute;left:0;top:0;width:100%;height:46px;background:#dde1e6;z-index:3;display:flex;align-items:flex-end;padding:9px 12px 0;gap:4px}
+.s2-tabs b{display:block;position:relative;width:290px;height:37px;border-radius:11px 11px 0 0;padding:0 16px 0 44px;font:600 15px/37px 'Segoe UI',IT;color:#4a4f57;background:#c4cad2;transition:background .2s var(--ts,0s)}
+.s2-tabs b u{position:absolute;left:16px;top:11px;width:16px;height:16px;border-radius:5px;background:#16181c}.s2-tabs b u.y{background:#f03}
+.s2-tabs .t1{background:#fff;color:#16181c}
+.s2-tabs .url{position:absolute;left:640px;top:8px;width:700px;height:30px;border-radius:15px;background:#fff;font:500 14px/30px 'Segoe UI',IT;color:#5a6068;padding-left:18px}
+.s2-tabs .url em{position:absolute;left:18px;font-style:normal}.s2-tabs .u2{opacity:0}
+.s2-ld{position:absolute;left:0;top:44px;height:3px;width:0;background:#3E8FC8;z-index:3;opacity:0}
+.s2-pgs{position:absolute;left:0;top:46px;width:1380px;height:790px;overflow:hidden;background:#fff}
+.s2-p1,.s2-p2{position:absolute;left:0;top:0;width:1380px;height:790px;overflow:hidden}
+.s2-p1 .paper .bar{display:none}
+.s2-p2{opacity:0}
+.s2-cur{position:absolute;left:860px;top:330px;z-index:5;opacity:1;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.35))}
+.s2-rip{position:absolute;left:440px;top:27px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(62,143,200,.9);z-index:4;opacity:0;transform:scale(.3)}
+.slide[data-step="1"] .s2-cur,.print .s2-tb .s2-cur{}
+.slide[data-step="1"] .s2-cur{animation:s2cur 1.9s cubic-bezier(.5,0,.2,1) both}
+@keyframes s2cur{0%{opacity:1;transform:none}12%{opacity:1;transform:none}50%{opacity:1;transform:translate3d(-420px,-303px,0)}58%{opacity:1;transform:translate3d(-420px,-303px,0) scale(.82)}66%{opacity:1;transform:translate3d(-420px,-303px,0)}100%{opacity:0;transform:translate3d(-420px,-303px,0)}}
+.slide[data-step="1"] .s2-rip{animation:s2rip .6s ease-out 1s both}
+@keyframes s2rip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.slide[data-step="1"] .s2-tabs .t1,.print .s2-tb .t1{background:#c4cad2;color:#4a4f57;transition-delay:1s}
+.slide[data-step="1"] .s2-tabs .t2,.print .s2-tb .t2{background:#fff;color:#16181c;transition-delay:1s}
+.slide[data-step="1"] .s2-tabs .u1,.print .s2-tb .u1{opacity:0}.slide[data-step="1"] .s2-tabs .u2,.print .s2-tb .u2{opacity:1;transition:opacity .2s 1.05s}
+.slide[data-step="1"] .s2-p1,.print .s2-tb .s2-p1{opacity:0;transition:opacity .25s 1.15s}
+.slide[data-step="1"] .s2-p2,.print .s2-tb .s2-p2{opacity:1;transition:opacity .25s 1.15s}
+.slide[data-step="1"] .s2-ld{animation:s2ld .75s ease-out 1.02s both}
+@keyframes s2ld{0%{width:0;opacity:1}85%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+.print .s2-tb .s2-cur,.print .s2-tb .s2-rip{display:none}
+
+/* === s3 === */
+.s3-src{right:96px;top:986px;font-size:25.5px;text-align:right;color:#143059}
+/* timeline: flow of media */
+.s3-nm{font-family:IT;font-size:31px;font-weight:600;color:#143059;background:none;border:0;cursor:pointer;text-align:left}
+.s3-dt{font-size:24px;font-weight:600;color:#143059;opacity:.72}
+.s3-st{font-size:27px;font-weight:700;letter-spacing:.02em}
+.s3-tend{width:3px;height:770px;background:#143059;opacity:.35}
+.s3-endl{font-size:24px;font-weight:600;color:#143059;opacity:.72}
+.slide>.s3-nm{z-index:2}
+/* pie: slices sweep in clockwise, then each wedge morphs into its band */
+.s3-ps{fill:none;stroke-dasharray:var(--l) 100;stroke-dashoffset:var(--o)}
+.slide:not(.play) .s3-ps{stroke-dasharray:0 100}
+.play .s3-ps{transition:stroke-dasharray var(--t) var(--e,linear) var(--d)}
+.s3-sl{visibility:hidden;transition:clip-path .85s cubic-bezier(.65,0,.25,1)}
+.s3-morph .s3-pie{visibility:hidden}.s3-morph .s3-sl{visibility:visible}
+/* cierre: the cover played backwards. Base state = final (parked belt, tab up); the animation runs from the cover composition */
+.s3-cv{left:0;top:0;width:1920px;height:1080px}
+.s3-bw{left:480px;top:50px;width:960px;height:612px;transform-origin:0 0;transform:translate3d(-384px,653px,0) scale(.46);filter:drop-shadow(12px 16px 18px rgba(15,25,50,.34))}
+.s3-bw>img{position:absolute;left:0;top:0;width:960px;height:612px;display:block}
+.s3-tc{position:absolute;left:130px;top:520px;width:700px;height:360px;overflow:hidden}
+.s3-tab{position:absolute;left:100px;top:0;width:500px;height:300px;transform-origin:50% 0;transform:translateY(-340px)}
+.s3-tab svg{position:absolute;left:0;top:0}
+.s3-tab b{position:absolute;left:0;width:100%;text-align:center;color:#EEF4F9;font-weight:600;line-height:1}
+.slide.s3-end.play .s3-cv{animation:s3in .5s ease-out both}
+.slide.s3-end.play .s3-tab{animation:s3tab 1.1s ease-in .7s both}
+.slide.s3-end.play .s3-bw{animation:s3belt 1.5s cubic-bezier(.65,0,.25,1) 1.9s both}
+@keyframes s3in{0%{opacity:0}100%{opacity:1}}
+@keyframes s3tab{0%{transform:none}8%{transform:rotate(-.3deg)}20%{transform:rotate(.9deg)}34%{transform:translateY(-4px) rotate(-1.8deg)}50%{transform:translateY(10px) rotate(2.4deg)}100%{transform:translateY(-340px)}}
+@keyframes s3belt{0%{transform:translate3d(0,0,0) scale(1,1)}20%{transform:translate3d(26px,0,0) scale(.97,1)}100%{transform:translate3d(-384px,653px,0) scale(.46,.46)}}
+
+/* === brand === */
+/* Cover ('portada') and closing ('cierre'): NG band edge to edge + crest + hanging Serena tab (vectors from brand.js). Base state = final; everything enters by moving, nothing scales. */
+@font-face{font-family:SS3;src:url(fonts/SourceSans3-500.ttf);font-weight:500} /* Source Sans 3: the family of SERENA on the tab */
+.brand svg{pointer-events:none}
+.bp-names{left:0;top:922px;width:1920px;height:76px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.bp-nm{display:inline-block;font:500 44px/76px SS3,IT,sans-serif;letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase;color:#143059}
+.bp-names i{width:13px;height:13px;margin:0 56px;background:#c79a3a;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);flex:none}
+.bp-hold .brand,.bp-hold .bp-names{visibility:hidden}
+.slide.bp.play:not(.bp-hold) .br-band{animation:bpBand 1.15s cubic-bezier(.2,.78,.2,1) .1s both}
+.slide.bp.play:not(.bp-hold) .br-badge{animation:bpBadge 1.35s cubic-bezier(.2,.78,.2,1) .22s both}
+.slide.bp.play:not(.bp-hold) .br-tab{animation:bpTab 1.05s cubic-bezier(.3,1.16,.42,1) 1.5s both}
+.slide.bp.play:not(.bp-hold) .bp-nm{animation:bpUp .8s cubic-bezier(.2,.8,.2,1) var(--d,2.2s) both}
+.slide.bp.play:not(.bp-hold) .bp-names i{animation:bpUp .8s cubic-bezier(.2,.8,.2,1) 2.5s both}
+@keyframes bpBand{0%{transform:translate3d(-1920px,0,0)}100%{transform:none}}
+@keyframes bpBadge{0%{transform:translate3d(-1500px,0,0)}100%{transform:none}}
+@keyframes bpTab{0%{transform:translate3d(0,calc(var(--s)*-600px),0)}100%{transform:none}}
+@keyframes bpUp{0%{transform:translate3d(0,90px,0)}100%{transform:none}}
+/* cierre: the cover again, then the whole piece slides down and the concept appears on one line above it */
+.bp-end .brand{transform:translate3d(0,182px,0)}
+.slide.bp-end.play .brand{animation:bpDown 1.1s cubic-bezier(.65,0,.2,1) 2.75s both}
+@keyframes bpDown{0%{transform:none}100%{transform:translate3d(0,182px,0)}}
+.bp-claim{left:0;top:38px;width:1920px;text-align:center;font-size:150px;color:#143059}
+.bp-claim span{display:inline-block}
+/* source labels come in after the content they source, never before it */
+.slide:not(.play) .s1-src,.slide:not(.play) .s3-src{opacity:0}
+.play .s1-src,.play .s3-src{transition:opacity .7s ease-out 1.5s}
