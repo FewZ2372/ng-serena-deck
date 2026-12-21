@@ -155,8 +155,7 @@ const S1=()=>{
   p('Insight',IX,96,NAVY,'font-weight:700;letter-spacing:.01em;font-size:57px').s1rv('r-fade','--d:1.2s;')+
   frx(INS_TARGET+'<span style="color:#C8102E">.</span>',IX,200,insFs,NAVY,'r-wipe','--d:1.3s;--t:1.3s;')+
   `<div class="a bar-x" style="left:${IX}px;top:800px;width:120px;height:10px;background:${RED};--d:3s"></div>`+
-  p(LABEL_POSTURA,IX,836,'#6B7F9E','font-weight:600;letter-spacing:.06em;font-size:34px').s1rv('r-fade','--d:3.1s;')+
-  p(CONECTOR,IX,888,NAVY,'font-weight:600;font-size:48px;white-space:nowrap').s1rv('r-wipe','--d:3.2s;--t:1s;')+SH+
+  p(CONECTOR,IX,846,NAVY,'font-weight:600;font-size:48px;white-space:nowrap').s1rv('r-wipe','--d:3.2s;--t:1s;')+SH+
   panel('t_taller',0,0,720,3,'s1-end s1-endi',''),
   in(e,prev){const n=e.querySelector('.s1-end'),c=!Deck.printing&&prev&&prev.id==='target'&&Deck.dir===1;n.classList.toggle('r-wipe',!c)},
   leave(e){e.querySelector('.s1-end').classList.add('r-wipe')}};
@@ -174,8 +173,6 @@ const S1=()=>{
    frx(n,x+40,176,STFS,ink,'r-rise',`--d:${d+.95}s;`)+
    `<div class="a s1-ml r-rise" style="left:${x+44}px;top:400px;color:${ink};--d:${d+1.1}s">${l.map(t=>`<div>${t}</div>`).join('')}</div>`}).join('')+SH};
 
- // ---- Campaign board (journey board): opens the creative part, after insight / claim. To update it (e.g. new insight text) replace assets/board_campana.webp (16:9, 3840 px). ----
- const tablero={id:'tablero',t:'La campaña en un tablero',html:`<div class="f" style="background:#F3EEE4"></div><div class="a r-wipe" style="left:0;top:0;width:1920px;height:1080px;background:url(${A}board_campana.webp) center/100% 100%;--d:.1s;--t:1.3s"></div>`};
 
- return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,insight,claim,tablero,mapa];
+ return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,insight,claim,mapa];
 };
