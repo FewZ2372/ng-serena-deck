@@ -273,3 +273,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 /* source labels come in after the content they source, never before it */
 .slide:not(.play) .s1-src,.slide:not(.play) .s3-src{opacity:0}
 .play .s1-src,.play .s3-src{transition:opacity .7s ease-out 1.5s}
+
+/* ruta: one lamp flickers like a failing tube (irregular dips, mostly on) */
+.s2-flk{animation:s2flk 6.2s steps(1,end) infinite}
+@keyframes s2flk{0%,100%{opacity:1}31%{opacity:.25}32%{opacity:.9}33.5%{opacity:.15}35%{opacity:1}58%{opacity:.55}59%{opacity:1}83%{opacity:.2}83.8%{opacity:.75}84.6%{opacity:.1}86%{opacity:1}}
+
+/* === po: redes slides 'poleo' + 'debate' (every carousel tile fully visible) === */
+.po-t{overflow:hidden}
+.po-t img{display:block;width:100%;height:100%;object-fit:cover}
+.po-m{font-family:Fr;font-size:84px;line-height:1;letter-spacing:-.025em;color:#F3EEE4}.po-m span{color:#E0203C}

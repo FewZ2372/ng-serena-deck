@@ -106,9 +106,9 @@ const Radio={
  wire(key,k,x0,y0){return {
   enter(e){const a=$('audio',e),p=$('.wave',e),env=ENV[key],v=$('video.bg',e),still=Deck.printing;
    if(v){v.currentTime=0;v.play().catch(()=>{})}
-   a.currentTime=0;a.volume=.07;if(!still)a.play().catch(()=>{});
-   const draw=()=>{const now=still?9:a.currentTime;a.volume=Math.min(1,.07+.93*ss((now-1)/1.6));
-    const gate=still?1:a.ended?0:a.volume,y1=Y(k);let d=`M0 ${y1}`;
+   a.currentTime=0;a.volume=1;if(!still)a.play().catch(()=>{});
+   const draw=()=>{const now=still?9:a.currentTime;
+    const gate=still?1:a.ended?0:1,y1=Y(k);let d=`M0 ${y1}`;
     for(let x=0;x<=W;x+=3){const r=ss((x-RS)/(RX-RS)),yb=y1+(y0-y1)*r,s=(now-x/RV)*100,i=Math.floor(s),f=s-i,E=i<0||i>=env.length-1?0:(env[i]+(env[i+1]-env[i])*f)/100;
      d+=`L${x} ${(yb+E*gate*96*r*Math.sin(x/26*6.2832-now*72.5)).toFixed(1)}`}
     p.setAttribute('d',d);if(!still)e._raf=requestAnimationFrame(draw)};

@@ -29,7 +29,7 @@ const S1=()=>{
  const PY=i=>250+i*118,L5=PY(4),GD=1500,GE=[.7,0,.18,1];
  const probHtml=first=>wall('night')+'<div class="spotl"></div>'+
   `<div class="a s1-all" style="left:0;top:0;width:1920px;height:1080px">`+
-  `<div class="a s1-list" style="left:0;top:0;width:1920px;height:1080px"><div class="a s1-ttl s1-l" style="left:96px;top:84px;font-size:76px;font-weight:700;color:${CREAM};letter-spacing:.005em">${lt('Problemas que encontramos')}</div>`+PB.map((t,i)=>`<div class="s1-pl s1-l" style="left:96px;top:${PY(i)}px">${lt(t)}</div>`).join('')+`</div>`+
+  `<div class="a s1-list" style="left:0;top:0;width:1920px;height:1080px"><div class="a s1-ttl s1-l" style="left:96px;top:84px;font-size:76px;font-weight:700;color:${CREAM};letter-spacing:.005em">${lt('Problemas')}</div>`+PB.map((t,i)=>`<div class="s1-pl s1-l" style="left:96px;top:${PY(i)}px">${lt(t)}</div>`).join('')+`</div>`+
   `<div class="a s1-five num cu"${first?'':' data-manual="1"'} style="left:786px;top:170px;font-size:560px;--sd:1.5s;--st:.9s">5</div>`+
   `<div class="a" style="left:0;top:770px;width:1920px;text-align:center"><span class="s1-phr">menciones de consumidores con el nombre nuevo.</span></div>`+
   `<svg class="ln s1-rsv" viewBox="0 0 1920 1080"><circle class="s1-ring" cx="0" cy="0" r="0" fill="none" stroke="${CREAM}" stroke-width="3" opacity="0"/></svg></div>`;
@@ -150,18 +150,26 @@ const S1=()=>{
  const CONECTOR='Elegir no pelear también es tener carácter.';                                                  // brand-stance line under the insight
  // ---- Insight: title / insight / brand stance. The target photo panel closes on the left, a new quadrant brings title, phrase and stance ----
  const IX=816,insFs=Math.min(112,fit(INS_TARGET,112,1040));
- const insight={id:'insight',t:'Insight',html:wall('navy')+
+ const BL_T='Toman mate\ntodo el día y\nquieren poder\nbajar un cambio\nsin dejarlo',blFs=Math.min(120,fit(BL_T,120,1040));
+ const blandas={id:'blandas',t:'Target: el mate',html:wall('navy')+
   `<div class="a r-wipe" style="left:720px;top:0;width:1200px;height:1080px;background:${wbg('wall',720)};--d:.2s;--t:1s"></div>`+
+  p('Target',IX,96,NAVY,'font-weight:700;letter-spacing:.01em;font-size:57px').s1rv('r-fade','--d:1.2s;')+
+  frx(BL_T+'<span style="color:#C8102E">.</span>',IX,230,blFs,NAVY,'r-wipe','--d:1.3s;--t:1.3s;')+SH+
+  panel('t_taller',0,0,720,3,'s1-end s1-endi',''),
+  in(e,prev){const n=e.querySelector('.s1-end'),c=!Deck.printing&&prev&&prev.id==='target'&&Deck.dir===1;n.classList.toggle('r-wipe',!c)},
+  leave(e){e.querySelector('.s1-end').classList.add('r-wipe')}};
+ const insight={id:'insight',t:'Insight',html:wall('navy')+
+  `<div class="a r-wipe ins-bg" style="left:720px;top:0;width:1200px;height:1080px;background:${wbg('wall',720)};--d:.2s;--t:1s"></div>`+
   p('Insight',IX,96,NAVY,'font-weight:700;letter-spacing:.01em;font-size:57px').s1rv('r-fade','--d:1.2s;')+
   frx(INS_TARGET+'<span style="color:#C8102E">.</span>',IX,200,insFs,NAVY,'r-wipe','--d:1.3s;--t:1.3s;')+
   `<div class="a bar-x" style="left:${IX}px;top:800px;width:120px;height:10px;background:${RED};--d:3s"></div>`+
   p(CONECTOR,IX,846,NAVY,'font-weight:600;font-size:48px;white-space:nowrap').s1rv('r-wipe','--d:3.2s;--t:1s;')+SH+
   panel('t_taller',0,0,720,3,'s1-end s1-endi',''),
-  in(e,prev){const n=e.querySelector('.s1-end'),c=!Deck.printing&&prev&&prev.id==='target'&&Deck.dir===1;n.classList.toggle('r-wipe',!c)},
-  leave(e){e.querySelector('.s1-end').classList.add('r-wipe')}};
+  in(e,prev){const c=!Deck.printing&&prev&&prev.id==='blandas'&&Deck.dir===1;e.querySelector('.s1-end').classList.toggle('r-wipe',!c);e.querySelector('.ins-bg').classList.toggle('r-wipe',!c)},
+  leave(e){e.querySelector('.s1-end').classList.add('r-wipe');e.querySelector('.ins-bg').classList.add('r-wipe')}};
 
  // ---- Concepto ----
- const claim={id:'claim',t:'Elegí tus batallas',html:full('c_gate.jpg')+ttl('Concepto',CREAM).s1rv('r-fade','--d:.2s;')+`<div class="paint fr r-wipe" style="--d:.35s;--t:1.3s;background-image:url(${A}c_gate_cream.jpg);font-size:350px;line-height:.95;letter-spacing:-.035em;text-align:center;padding-top:215px">Elegí tus\nbatallas<span style="background:#C8102E;-webkit-background-clip:text;background-clip:text;padding-right:.08em;margin-right:-.08em">.</span></div>`};
+ const claim={id:'claim',t:'Elegí tus batallas',html:full('c_gate.jpg')+p('Concepto',0,150,CREAM,'width:1920px;text-align:center;font-weight:700;letter-spacing:.01em;font-size:46px;text-shadow:0 2px 14px rgba(8,20,45,.45)').s1rv('r-fade','--d:.2s;')+`<div class="paint fr r-wipe" style="--d:.35s;--t:1.3s;background-image:url(${A}c_gate_cream.jpg);font-size:350px;line-height:.95;letter-spacing:-.035em;text-align:center;padding-top:215px">Elegí tus\nbatallas<span style="background:#C8102E;-webkit-background-clip:text;background-clip:text;padding-right:.08em;margin-right:-.08em">.</span></div>`};
 
  // ---- Mapa: three equal walls that open left to right (a cream wall underneath), each with its content AFTER its wall. Names come from M (engine.js). ----
  // keep the child order panel, month, name, list per stage: s2-campana.js (lanzamiento) clones these children
@@ -174,5 +182,5 @@ const S1=()=>{
    `<div class="a s1-ml r-rise" style="left:${x+44}px;top:400px;color:${ink};--d:${d+1.1}s">${l.map(t=>`<div>${t}</div>`).join('')}</div>`}).join('')+SH};
 
 
- return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,insight,claim,mapa];
+ return [portada,section('contexto','Contexto'),yerba,estudio,probl,probl2,mercado,section('brief','Brief'),objetivos,target,blandas,insight,claim,mapa];
 };

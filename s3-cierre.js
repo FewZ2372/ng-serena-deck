@@ -33,7 +33,9 @@ const S3=()=>{
    h+=`<button class="lab s3-nm r-slide o-fade" data-ui data-go="${go}" style="left:96px;top:${y-17}px;--d:${(t0-.15).toFixed(2)}s">${n}</button>`;
    segs.forEach(([a,b],j)=>{const th=TL;
     if(a===b)h+=`<div class="a r-scale o-fade" style="left:${XD(a+.5)-TL}px;top:${y-TL}px;width:${TL*2}px;height:${TL*2}px;border-radius:50%;background:${c};--d:${t0.toFixed(2)}s"></div>`;
-    else h+=`<div class="a bar-x o-fade" style="left:${XD(a)}px;top:${y-th/2}px;width:${XD(b)-XD(a)}px;height:${th}px;border-radius:${th/2}px;background:${c};--d:${(t0+j*.18).toFixed(2)}s;--t:${(.5+(b-a)/DAYS*1.4).toFixed(2)}s"></div>`;});
+    else h+=`<div class="a bar-x o-fade" style="left:${XD(a)}px;top:${y-th/2}px;width:${XD(b)-XD(a)}px;height:${th}px;border-radius:${th/2}px;background:${c};--d:${(t0+j*.18).toFixed(2)}s;--t:${(.5+(b-a)/DAYS*1.4).toFixed(2)}s"></div>`;
+     if(a!==b){const d0=t0+j*.18,d1=d0+.5+(b-a)/DAYS*1.4,cap=(x,dl)=>`<div class="a r-fade o-fade" style="left:${x-2}px;top:${y-16}px;width:4px;height:32px;border-radius:2px;background:${c};--d:${dl.toFixed(2)}s;--t:.25s"></div>`;
+      const jn=(u,v)=>Math.abs(u-v)<1.5;if(!segs.some(([p,q],k)=>k!==j&&jn(q,a)))h+=cap(XD(a),d0);if(!segs.some(([p,q],k)=>k!==j&&jn(p,b)))h+=cap(XD(b),d1-.1)}});
    h+=`<div class="lab s3-dt r-fade o-fade" style="left:1648px;top:${y-12}px;--d:${(t0+1.1).toFixed(2)}s">${d}</div>`});
   h+=SRC('Plan de medios, pautas diarias.');
   return h};
@@ -45,11 +47,11 @@ const S3=()=>{
  const bz=C[0],br=C[1],rd=C[2];
  const SL=[ // name, % of net, stage, colour (shade of the stage), photo, photo x
   ['TV abierta',43.1,0,bz,A+'still_garage.jpg','50%'],
-  ['Internet',15.7,1,br,A+'mila1.jpg','50%'],
-  ['Radio',14.8,0,mix(bz,'#ffffff',.38),A+'radio_almacen.jpg','50%'],
+  ['Internet',15.7,1,br,A+'phone.webp','50%'],
+  ['Radio',14.8,0,mix(bz,'#ffffff',.38),A+'radio_almacen.jpg','76%'],
   ['Vía pública',10.4,0,mix(bz,NAVY,.38),A+'refugio.jpg','50%'],
-  ['TV cable',9.1,0,mix(bz,'#ffffff',.62),A+'still_perro.jpg','64%'],
-  ['BTL',5.9,2,rd,A+'busto.jpg','42%'],
+  ['TV cable',9.1,0,mix(bz,'#ffffff',.62),A+'pnt_tv.jpg','23%'],
+  ['BTL',5.9,2,rd,A+'busto.jpg','50%'],
   ['Streaming',1,1,mix(br,'#ffffff',.5),A+'tribunal.jpg','50%']];
  const PCX=1330,PCY=612,PR=360,GAP=.25,K=16,BX=96,BY=330,BH=470,BW=17.28;
  let cum=0;const GEO=SL.map(([n,v],i)=>{
@@ -102,13 +104,13 @@ const S3=()=>{
    fr(n,x0+28,70,54,ink,`--d:${(d0+.5).toFixed(2)}s`).s3rv('r-rise o-fade')+p(m,x0+30,146,ink,`font-size:36px;--d:${(d0+.6).toFixed(2)}s`).s3rv('r-rise o-fade')+
    ids.map((id,i)=>{const x=x0+28+(i%cols)*(tw+20),y=250+Math.floor(i/cols)*(th+24);
     return `<button class="a th-r r-scale o-fade" data-ui data-go="${id}" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;background-image:url(thumbs/${id}.jpg);--d:${(d0+.75+i*.08).toFixed(2)}s" aria-label="${id}"></button>`}).join('')+
-   `<div class="a num cu r-fade o-fade" data-delay="${Math.round((d0+1.1)*1000)}" data-dur="1600" style="--d:${(d0+1.1).toFixed(2)}s;left:${x0+24}px;top:800px;font-size:140px;color:${ink}">${pc}</div>`+
+   `<div class="a num cu r-fade o-fade" data-delay="${Math.round((d0+1.1)*1000)}" data-dur="1600" style="--d:${(d0+1.1).toFixed(2)}s;left:${x0+24}px;top:820px;font-size:116px;color:${ink}">${pc}</div>`+
    p('de la inversión',x0+30,968,ink,`font-size:36px;--d:${(d0+1.3).toFixed(2)}s`).s3rv('r-rise o-fade')}).join('');
 
  // ---------- cierre: the cover again (no surnames); once it is in, the whole piece slides down and the concept appears on one line (CSS: === brand ===) ----------
 
  return [
-  section('sec_medios','Medios'),
+  section('sec_medios','Estrategia de Medios'),
   {id:'timeline',t:'Línea de tiempo',html:timeline(),out:()=>450},
   mediosPie,
   {...mediosBands,out:()=>450},

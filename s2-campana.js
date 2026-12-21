@@ -30,21 +30,22 @@ const S2=()=>{
  const LAMP=[[468,156,-4],[738,123,-3],[1043,90,-2],[1505,37,0]];
  const BQ='414,213 1832,58 1836,548 414,508';
  const cone=(x,y,r,L,hw)=>`<path d="M${x-7} ${y} L${x+7} ${y} L${x+hw} ${y+L} L${x-hw} ${y+L}Z" transform="rotate(${r} ${x} ${y})"/>`;
+const FK=2,fk=(k,h)=>k===FK?`<g class="s2-flk">${h}</g>`:h; // lamp that flickers
  const beams=`<svg class="a s2-lt" viewBox="0 0 1920 1080" width="1920" height="1080"><defs>
   <linearGradient id="s2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".62"/><stop offset=".25" stop-color="#FFEBC2" stop-opacity=".34"/><stop offset=".6" stop-color="#FFE6B8" stop-opacity=".12"/><stop offset="1" stop-color="#FFE6B8" stop-opacity="0"/></linearGradient>
   <radialGradient id="s2g"><stop offset="0" stop-color="#FFF4D8" stop-opacity=".85"/><stop offset=".12" stop-color="#FFF0CC" stop-opacity=".55"/><stop offset=".3" stop-color="#FFE9BD" stop-opacity=".24"/><stop offset=".55" stop-color="#FFE3B0" stop-opacity=".07"/><stop offset="1" stop-color="#FFE3B0" stop-opacity="0"/></radialGradient>
   <filter id="s2f1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter><filter id="s2f2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="34"/></filter>
   <clipPath id="s2q"><polygon points="${BQ}"/></clipPath></defs>
-  <g fill="url(#s2b)" filter="url(#s2f2)" opacity=".5">${LAMP.map(([x,y,r])=>cone(x,y+4,r,640,250)).join('')}</g>
-  <g fill="url(#s2b)" filter="url(#s2f1)" opacity=".34">${LAMP.map(([x,y,r])=>cone(x,y+4,r,560,200)).join('')}</g>
-  <g clip-path="url(#s2q)"><g fill="url(#s2b)" filter="url(#s2f1)" opacity=".8">${LAMP.map(([x,y,r])=>cone(x,y+4,r,520,150)).join('')}</g></g>
-  ${LAMP.map(([x,y])=>`<circle cx="${x}" cy="${y+3}" r="84" fill="url(#s2g)"/><ellipse cx="${x}" cy="${y+2}" rx="16" ry="6" fill="#FFF8E4" opacity=".85" filter="url(#s2f1)" style="filter:blur(3px)"/>`).join('')}</svg>`;
+  <g fill="url(#s2b)" filter="url(#s2f2)" opacity=".5">${LAMP.map(([x,y,r],k)=>fk(k,cone(x,y+4,r,640,250))).join('')}</g>
+  <g fill="url(#s2b)" filter="url(#s2f1)" opacity=".34">${LAMP.map(([x,y,r],k)=>fk(k,cone(x,y+4,r,560,200))).join('')}</g>
+  <g clip-path="url(#s2q)"><g fill="url(#s2b)" filter="url(#s2f1)" opacity=".8">${LAMP.map(([x,y,r],k)=>fk(k,cone(x,y+4,r,520,150))).join('')}</g></g>
+  ${LAMP.map(([x,y],k)=>fk(k,`<circle cx="${x}" cy="${y+3}" r="84" fill="url(#s2g)"/><ellipse cx="${x}" cy="${y+2}" rx="16" ry="6" fill="#FFF8E4" opacity=".85" filter="url(#s2f1)" style="filter:blur(3px)"/>`)).join('')}</svg>`;
  // refugio: the bus stop and the flat artworks pulled out of it
  const RH=712,rtop=Y(3)-7-RH,mw=Math.round(RH*2/3);   // title on one line, pieces spread from margin to margin
  const flats=[['vp_delivery',2048/3360,'Carapantalla delivery'],['vp_fila',2048/3360,'Carapantalla fila']];
  const rgap=Math.floor((1728-mw-2*Math.round(RH*2048/3360))/2);let cx=rgap;const cards=flats.map(([f,r,c],i)=>{const w=Math.round(RH*r),x=cx;cx+=w+rgap;return {f,w,x,c,i}});
  const refCards=cards.map(({f,w,x,i})=>`<div class="a s2-card" style="left:${x}px;top:50px;width:${w}px;height:${RH}px;--w:${x+w}px;--d:${.5+i*.28}s"><img src="${A}${f}.jpg" width="${w}" height="${RH}"></div>`).join('');
- const refCaps=cards.map(({x,c,i})=>rv(lab(c,96+mw+x,rtop-46,NAVY),'r-rise',`--d:${1.3+i*.28}s;`)).join('');
+ const refCaps='';
  const refugio=wall('wall')+SH+rv(fr('Refugio y carapantallas.',88,96,104),'r-wipe','--d:.1s;--t:1s;')+
   `<div class="a r-rise" style="left:96px;top:${rtop}px;width:${mw}px;height:${RH}px;--d:.2s"><img src="${A}refugio.jpg" style="width:100%;height:100%;display:block;border-radius:6px;box-shadow:8px 16px 34px rgba(12,20,44,.42)"></div>`+
   `<div class="a clip" style="left:${96+mw}px;top:${rtop-50}px;width:${1920-96-mw}px;height:${RH+110}px">${refCards}</div>`+refCaps+run(3,null);
@@ -80,6 +81,7 @@ const S2=()=>{
  const night=t=>ttl(t).replace('color:#143059','color:#F3EEE4');
  const redes2=(t,a,b)=>wall('night')+'<div class="spotl"></div>'+night(t)+`<div class="a clip" style="left:0;top:0;width:1920px;height:${Y(4)-7}px">`+pg(660,a,.3)+pg(1260,b,.6)+'</div>';
 
+ const redes3=(t,a,b)=>{const W=336,H=420,G=24,X=752,rows=[a,b].map((pre,r)=>[1,2,3].map(i=>`<div class="a s2-t po-t" style="left:${X+(i-1)*(W+G)}px;top:${80+r*460}px;width:${W}px;height:${H}px;--bx:140px;--d:${.35+r*.35+(i-1)*.14}s"><img src="${A}${pre}${i}.jpg"></div>`).join('')).join('');return wall('night')+'<div class="spotl"></div>'+night(t)+rows};
  return [
   lanz,
   {id:'p_tv',t:'Spots de TV',pan:1,html:cv2(0,'Spots de TV','En TVA y TVC.')},
@@ -97,9 +99,9 @@ const S2=()=>{
   {id:'medianera',t:'Medianera',pan:1,html:full('medianera.jpg','background-position:50% 35%').replace('class="f"','class="f s2-kb"')+dark(260)+run(3,CREAM)},
   {id:'refugio',t:'Refugio y carapantallas',pan:1,html:refugio},
   {id:'p_redes',t:'Redes orgánicas',pan:1,html:cv2(4,'Redes\norgánicas','Estrategia de contenidos.')},
-  {id:'poleo',t:'Comunicación sobre el poleo',pan:1,html:redes2('Comunicación\nsobre el poleo.','o_po1','o_po2')+svg(rows(range(4))+line(Y(4),BIG,C[0]))},
-  {id:'debate',t:'Las discusiones de siempre',pan:1,html:redes2('Las discusiones\nde siempre,\nen un carrusel.','o_dm','o_dt')+svg(rows(range(4))+line(Y(4),BIG,C[0]))},
-  {id:'batallas',t:'Las batallas de cada mes',pan:1,html:wall('night')+'<div class="spotl"></div>'+ttl('Las batallas\nde cada mes.').replace('color:#143059','color:#F3EEE4')+`<div class="a clip" style="left:0;top:0;width:1920px;height:${Y(4)-7}px">`+ph3(620,0,'o_bm',.3)+ph3(1030,1,'o_ba',.5)+ph3(1440,2,'o_by',.7)+'</div>'+svg(rows(range(4))+line(Y(4),BIG,C[0]))},
+  {id:'poleo',t:'Comunicación sobre el poleo',pan:1,html:redes3('Comunicación\nsobre el poleo.','o_po1','o_po2')+svg(rows(range(4))+line(Y(4),BIG,C[0]))},
+  {id:'debate',t:'Las discusiones de siempre',pan:1,html:redes3('Las discusiones\nde siempre,\nen un carrusel.','o_dm','o_dt')+svg(rows(range(4))+line(Y(4),BIG,C[0]))},
+  {id:'batallas',t:'Las batallas de cada mes',pan:1,html:wall('night')+'<div class="spotl"></div>'+ttl('Las batallas\nde cada mes.').replace('color:#143059','color:#F3EEE4')+[['o_bm','Marzo'],['o_ba','Abril'],['o_by','Mayo']].map(([pre,m],r)=>`<div class="a r-slide po-m" style="left:720px;top:${80+r*304+104}px;--d:${.35+r*.3}s">${m}<span>.</span></div>`+[1,2,3].map(k=>`<div class="a s2-t po-t" style="left:${1148+(k-1)*244}px;top:${80+r*304}px;width:224px;height:280px;--bx:140px;--d:${.35+r*.3+(k-1)*.14}s"><img src="${A}${pre}${k}.jpg"></div>`).join('')).join('')+svg(rows(range(4))+line(Y(4),BIG,C[0]))},
 
   {id:'conversacion',t:'Etapa 2: Conversación',pan:1,html:stage2('Conversación','Abril','Profundizar el concepto y sumar frecuencia,\ngenerando conversación en redes con\nformatos de contenido y medios digitales.','bronce',NAVY,range(5),4)},
   {id:'p_pnttv',t:'PNT de TV',pan:1,html:cv2(5,'PNT de TV','En Otro Día Perdido, con Pergolini.',{taper:-1})},
